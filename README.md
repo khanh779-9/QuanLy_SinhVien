@@ -50,3 +50,21 @@ CampusOne/
   Program.cs
 ```
 
+## Cơ sở dữ liệu
+
+Các bảng chính:
+
+- Danh mục: `Khoa`, `Nganh`, `MonHoc`, `PhongHoc`, `HocKy`
+- Con người và lớp: `GiangVien`, `SinhVien`, `LopHoc`
+- Kế hoạch đào tạo: `LopHocPhan`, `LichHoc`
+- Đăng ký và điểm: `DangKyHocPhan`, `Diem`
+- Hệ thống: `VaiTro`, `Quyen`, `PhanQuyen`, `TaiKhoan`, `NhatKyHoatDong`
+
+Quan hệ chính: Khoa → Nganh → SinhVien/LopHoc; MonHoc + HocKy + GiangVien → LopHocPhan → LichHoc; SinhVien + LopHocPhan → DangKyHocPhan → Diem.
+
+`Diem` có computed column `DiemTongKet` = 10% chuyên cần + 30% giữa kỳ + 60% thi, làm tròn 2 chữ số. Điểm chữ, điểm hệ 4 và kết quả đạt/không đạt tính bằng hàm `fn_DiemChu`, `fn_DiemHe4`, `fn_KetQua` và hiển thị qua view.
+
+Sĩ số lớp học phần không lưu thành cột mà đếm từ `DangKyHocPhan`. Cách này chậm hơn một chút nhưng không bao giờ lệch khi huỷ đăng ký.
+
+Quy ước đặt tên: bảng và cột dùng PascalCase không dấu, view bắt đầu bằng `vw_`, procedure `sp_<Bảng>_<ThaoTác>`. Mỗi bảng nghiệp vụ có 4 proc `Get`, `Insert`, `Update`, `Delete`.
+
